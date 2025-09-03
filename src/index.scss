@@ -1,0 +1,81 @@
+$font: "Roboto", sans-serif;
+$btn-size: 200px;
+$btn-radius: 30px;
+$btn-hover-scale: 1.02;
+$blur: 8px;
+
+@font-face {
+  font-family: "Roboto";
+  src: url(./fonts/Roboto-Regular.ttf);
+}
+
+body, html {
+  box-sizing: border-box;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  font-family: $font;
+  position: relative;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur($blur);
+  transition: background-image 0.5s ease;
+  z-index: -1;
+}
+
+.heading {
+  user-select: none;
+  font-size: 3rem;
+  line-height: 2rem;
+  color: rgb(255, 128, 0);
+}
+
+.controls {
+  display: flex;
+  gap: 1.5rem;
+
+  .change-sound-btn {
+    width: $btn-size;
+    height: $btn-size;
+    border-radius: $btn-radius;
+    font-family: $font;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background-size: cover;
+    background-position: center;
+    border: 2px solid gainsboro;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale($btn-hover-scale);
+    }
+
+    img {
+      pointer-events: none;
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+    }
+  }
+}
+
+.volume-control {
+  margin-top: 20px;
+}
